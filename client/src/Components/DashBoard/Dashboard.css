@@ -1,0 +1,416 @@
+/* General Body and Container Styles */
+body {
+    font-family: 'Inter', sans-serif; /* Modern sans-serif font */
+    background-color: #f0f2f5; /* Light grey background for a clean look */
+    margin: 0;
+    padding: 0;
+    line-height: 1.6; /* Improved readability */
+    color: #333; /* Darker text for better contrast */
+    overflow-x: hidden; /* Prevent horizontal scroll on smaller screens when menu is open */
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 20px auto; /* Center the dashboard on larger screens with some top/bottom margin */
+    padding: 20px;
+    background-color: #f0f2f5; /* Background for the main dashboard content area */
+    border-radius: 8px; /* Rounded corners for the container */
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Spacing between main sections/cards */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Subtle shadow for depth */
+}
+
+/* Header Styles */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 20px; /* Ample padding for a spacious feel */
+    background: linear-gradient(to right, #4f46e5, #8b5cf6); /* Vibrant purple gradient for the header */
+    color: #ffffff; /* White text for high contrast on the gradient background */
+    border-top-left-radius: 0.75rem; /* Match container's rounded corners */
+    border-top-right-radius: 0.75rem;
+    position: relative; /* Necessary for z-index management of children like the profile image hover */
+    margin-bottom: 20px; /* Space between header and the first card */
+    border-bottom: none; /* Removed redundant border-bottom as the gradient defines the boundary */
+}
+
+.dashboard-header h1 {
+    font-size: 2em; /* Prominent header title */
+    color: #ffffff;
+    margin: 0;
+    flex-grow: 1; /* Allows the title to take up available space and center */
+    text-align: center; /* Center the "Dashboard" title */
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Spacing between the profile image wrapper and logout button */
+    position: relative; /* Ensures z-index works correctly for its children */
+    z-index: 1000; /* Ensures header icons are above other content */
+}
+
+/* Hamburger Icon Styles (for mobile/tablet view) */
+.hamburger-icon {
+    display: flex; /* Initially hidden, becomes flex on smaller screens via media query */
+    flex-direction: column;
+    justify-content: space-around; /* Distribute bars evenly */
+    width: 30px;
+    height: 25px;
+    cursor: pointer;
+    z-index: 1100; /* Ensure it's always on top */
+    margin-right: 15px; /* Space from the "Dashboard" title */
+}
+
+.hamburger-icon .bar {
+    width: 100%;
+    height: 3px;
+    background-color: white; /* White bars for visibility on dark header */
+    border-radius: 5px;
+    transition: all 0.3s ease-in-out; /* Smooth transition for opening/closing animation (if implemented) */
+}
+
+/* Header Profile Image and Hover Effect */
+.header-profile-wrapper {
+  position: relative; /* Enables absolute positioning for its child on hover */
+  width: 40px; /* Initial size of the circular image container */
+  height: 40px;
+  border-radius: 50%; /* Makes the wrapper circular */
+  cursor: pointer;
+  overflow: visible; /* CRITICAL: Allows the scaled image to extend beyond its wrapper's bounds */
+  z-index: 1000; /* Ensures the wrapper is above most other elements */
+}
+
+.header-profile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%; /* Makes the image circular */
+  object-fit: cover; /* Ensures the image fills the circle without distortion */
+  border: 2px solid #ffffff; /* White border around the profile image */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Smooth scaling and shadow transition */
+  display: block; /* Removes extra space below the image */
+  position: relative; /* Keeps the image within its wrapper initially */
+}
+
+.header-profile-wrapper:hover .header-profile-icon {
+  transform: scale(3.5); /* Scales the image to 3.5 times its original size on hover */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4); /* More prominent shadow on hover */
+  z-index: 1001; /* Brings the expanded image to the very front */
+  position: absolute; /* Takes the image out of the normal document flow on hover */
+  top: 0; /* Positions it relative to the wrapper's top-left corner */
+  left: 0;
+  transform-origin: top left; /* Ensures the scaling originates from the top-left corner */
+}
+
+/* Logout Button Styles */
+.logout-button {
+  background-color: #dc2626; /* Bright red background */
+  color: white;
+  padding: 0.5rem 1rem; /* Comfortable padding */
+  border: none; /* No default button border */
+  border-radius: 0.5rem; /* Slightly rounded corners */
+  cursor: pointer; /* Indicates interactivity */
+  font-weight: 600; /* Bolder text */
+  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out; /* Smooth hover effects */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Subtle initial shadow */
+}
+
+.logout-button:hover {
+  background-color: #b91c1c; /* Darker red on hover */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* More prominent shadow on hover */
+}
+
+/* Hamburger Side Menu Styles */
+.hamburger-menu {
+  position: fixed; /* Fixed position relative to the viewport */
+  top: 0;
+  left: -250px; /* Initially off-screen to the left */
+  width: 250px; /* Width of the side menu */
+  height: 100%; /* Full height */
+  background-color: #ffffff; /* White background for the menu */
+  box-shadow: 2px 0 5px rgba(0,0,0,0.2); /* Shadow to make it stand out */
+  transition: left 0.3s ease-in-out; /* Smooth slide-in/slide-out transition */
+  z-index: 1050; /* Z-index to place it above content but below overlay */
+  display: flex;
+  flex-direction: column; /* Stack header and list vertically */
+}
+
+.hamburger-menu.open {
+  left: 0; /* Slides the menu into view */
+}
+
+.menu-overlay {
+  position: fixed; /* Fixed position for the overlay */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+  z-index: 1040; /* Placed below the menu but above the main content */
+}
+
+.menu-header {
+  padding: 1.5rem;
+  background: linear-gradient(to right, #4f46e5, #8b5cf6); /* Gradient header for the menu */
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-header h3 {
+  margin: 0;
+  font-size: 1.5em;
+}
+
+.close-menu-btn {
+  background: none;
+  border: none;
+  font-size: 2em; /* Larger 'X' icon */
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.menu-list {
+  list-style: none; /* Remove default list bullets */
+  padding: 0;
+  margin: 0;
+  flex-grow: 1; /* Allows the list to take up all available vertical space */
+}
+
+.menu-list li {
+  padding: 1rem 1.5rem; /* Padding for each menu item */
+  border-bottom: 1px solid #eee; /* Separator between items */
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out; /* Smooth hover effect */
+}
+
+.menu-list li:hover {
+  background-color: #f0f2f5; /* Light background on hover */
+  color: #4f46e5; /* Primary color text on hover */
+}
+
+.menu-list li:last-child {
+  border-bottom: none; /* No border for the last item in the list */
+}
+
+/* Card Styles - General styling for information sections */
+.card {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Consistent shadow for cards */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Smooth hover effect for cards */
+}
+
+.card:hover {
+    transform: translateY(-3px); /* Lifts the card slightly on hover */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); /* More pronounced shadow on hover */
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee; /* Separator within the card header */
+    padding-bottom: 10px;
+}
+
+.card-header h2 {
+    font-size: 1.4em;
+    color: #444;
+    margin: 0;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px; /* Pill-shaped badge */
+    font-size: 0.85em;
+    font-weight: bold;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.status-badge.active {
+    background-color: #4CAF50; /* Green for active status */
+}
+
+.status-badge.normal {
+    background-color: #2196F3; /* Blue for normal status */
+}
+
+/* Student Information Card Layout */
+.student-information .student-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns for basic info and signature initially */
+    gap: 20px; /* Spacing between grid items */
+    align-items: flex-start; /* Align content to the top of its grid cell */
+}
+
+.profile-section {
+    grid-column: 1 / 2; /* Occupy the first column */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center items horizontally within the section */
+    text-align: center;
+    padding-right: 20px; /* Add some spacing to the right for the separator */
+    border-right: 1px solid #eee; /* Visual separator line */
+}
+
+.student-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Circular profile photo */
+    object-fit: cover; /* Ensures the image fills the circle */
+    margin-bottom: 15px;
+    border: 4px solid #f0f2f5; /* Border around the photo */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Soft shadow */
+}
+
+.profile-section h3 {
+    font-size: 1.8em;
+    color: #333;
+    margin: 10px 0 5px;
+}
+
+.profile-section p {
+    font-size: 0.95em;
+    color: #666;
+    margin: 2px 0;
+}
+
+.basic-info-section {
+    grid-column: 2 / 3; /* Occupy the second column */
+    padding-left: 20px; /* Add spacing from the left */
+}
+
+.basic-info-section h4,
+.signature-section h4 {
+    font-size: 1.2em;
+    color: #555;
+    margin-top: 0;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed #eee; /* Dashed line separator for sub-sections */
+    padding-bottom: 5px;
+}
+
+.basic-info-section p {
+    margin: 5px 0;
+    font-size: 1em;
+    color: #555;
+}
+
+.basic-info-section strong {
+    color: #333;
+}
+
+.signature-section {
+    grid-column: 2 / 3; /* Continues to occupy the second column */
+    margin-top: 20px; /* Space from the basic info section above */
+    padding-left: 20px;
+}
+
+.signature-image {
+    width: 180px;
+    height: 70px;
+    object-fit: contain; /* Ensures signature is fully visible within its bounds */
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    padding: 5px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+}
+
+/* Communication and Education Information Layouts */
+.communication-information .communication-details-grid,
+.education-information .education-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive grid for details */
+    gap: 15px;
+}
+
+.communication-information p,
+.education-information p,
+.fees-status p {
+    margin: 0;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.communication-information strong,
+.education-information strong,
+.fees-status strong {
+    color: #333;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 15px;
+        margin: 10px;
+    }
+
+    .dashboard-header {
+        justify-content: space-between; /* Maintain space-between */
+        padding-left: 1rem; /* Adjust padding on small screens */
+        padding-right: 1rem;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.8em;
+        text-align: left; /* Align title to the left on small screens as hamburger is on left */
+    }
+
+    .header-icons {
+        gap: 10px;
+    }
+
+    /* Show hamburger icon on small screens */
+    .hamburger-icon {
+        display: flex; 
+        order: -1; /* Place it at the beginning of the flex container */
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card-header h2 {
+        font-size: 1.2em;
+    }
+
+    .student-information .student-details-grid {
+        grid-template-columns: 1fr; /* Stack columns vertically on smaller screens */
+    }
+
+    .profile-section {
+        grid-column: 1 / -1; /* Make profile section full width */
+        border-right: none; /* Remove right border when stacked */
+        padding-right: 0;
+        border-bottom: 1px solid #eee; /* Add bottom border for separation */
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+
+    .basic-info-section,
+    .signature-section {
+        grid-column: 1 / -1; /* Make these sections full width */
+        padding-left: 0;
+        text-align: center; /* Center content in stacked sections */
+    }
+
+    .signature-image {
+        margin: 0 auto; /* Center signature image when stacked */
+    }
+
+    .communication-information .communication-details-grid,
+    .education-information .education-details-grid {
+        grid-template-columns: 1fr; /* Stack items vertically */
+    }
+}

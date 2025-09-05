@@ -1,0 +1,145 @@
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Left Section */
+.left-section {
+    width: 50%;
+    background: #fff;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.bg-shape {
+    background: #f26522;
+    width: 80%;
+    height: 60%;
+    border-radius: 0 0 50% 50%;
+    position: absolute;
+    top: 0;
+    z-index: 0;
+}
+.student-img {
+    position: relative;
+    z-index: 1;
+    width: 300px;
+}
+.footer-text {
+    position: absolute;
+    bottom: 20px;
+    font-size: 0.85em;
+    color: #333;
+}
+.brand {
+    color: #f26522;
+}
+
+/* Right Section */
+.right-section {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 80px;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+.logo img {
+    width: 30px;
+}
+
+/* Form */
+h2 {
+    margin-top: 20px;
+}
+.subtitle {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 20px;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+label {
+    font-size: 0.85em;
+    margin-bottom: 5px;
+    display: block;
+}
+input[type="email"], input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+.password-wrapper {
+    position: relative;
+}
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+.forgot-link {
+    float: right;
+    font-size: 0.8em;
+    color: #f26522;
+    text-decoration: none;
+}
+.form-remember {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85em;
+    margin-bottom: 15px;
+}
+.btn-primary {
+    width: 100%;
+    padding: 10px;
+    background: #f26522;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    cursor: pointer;
+}
+.btn-google {
+    width: 100%;
+    padding: 10px;
+    background: #fff;
+    color: #000;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.95em;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.btn-google img {
+    width: 18px;
+}
+.signup-text {
+    text-align: center;
+    font-size: 0.85em;
+    margin-top: 15px;
+}
+.signup-text a {
+    color: #f26522;
+    text-decoration: none;
+}

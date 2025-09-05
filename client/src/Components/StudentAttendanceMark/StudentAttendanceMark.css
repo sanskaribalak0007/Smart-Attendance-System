@@ -1,0 +1,182 @@
+/* StudentAttendanceMark.css */
+
+.attendance-page-wrapper {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #f9fafb;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.attendance-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.attendance-header h1 {
+    font-size: 2.2em;
+    color: #333;
+    margin: 0 0 10px;
+}
+
+.attendance-date {
+    font-size: 1.1em;
+    color: #666;
+}
+
+/* QR Scanner Specific Styles */
+.qr-scanner-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+#qr-code-scanner {
+    width: 100%;
+    max-width: 500px; /* स्कैनर को एक उचित आकार तक सीमित करें */
+    border: 2px solid #4f46e5; /* प्राथमिक रंग के साथ एक सीमा */
+    border-radius: 8px;
+    overflow: hidden; /* सुनिश्चित करें कि वीडियो बॉक्स के अंदर रहता है */
+}
+
+/* html5-qrcode library specific overrides */
+#qr-code-scanner__dashboard_section_csr_button {
+    /* "Start Scanning" / "Stop Scanning" बटन छिपाएँ यदि आप ऑटो-स्टार्ट चाहते हैं */
+    display: none !important;
+}
+
+#qr-code-scanner__camera_selection {
+    margin-top: 15px;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    font-size: 0.9em;
+    color: #333;
+    background-color: #f9fafb;
+    width: 100%; /* फुल-चौड़ाई */
+    max-width: 300px; /* कैमरा चयन ड्रॉपडाउन के लिए अधिकतम चौड़ाई */
+}
+
+#qr-code-scanner__reader {
+    width: 100% !important;
+    height: auto !important; /* ऊंचाई को वीडियो स्ट्रीम के अनुपात के अनुसार अनुकूलित करें */
+    border-radius: 8px; /* वीडियो फ़ीड के लिए गोल कोने */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scan-result-display {
+    text-align: center;
+    padding: 15px;
+    background-color: #e0f2f7; /* हल्का नीला पृष्ठभूमि */
+    border-left: 5px solid #2196F3; /* नीली बाईं सीमा */
+    border-radius: 8px;
+    width: 100%;
+    max-width: 500px;
+    font-size: 1.1em;
+    color: #333;
+}
+
+.scan-result-display strong {
+    color: #4f46e5;
+}
+
+.scan-result-display .scanned-status {
+    font-weight: bold;
+    color: #28a745; /* ग्रीन फॉर प्रेजेंट */
+}
+
+
+.attendance-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.back-to-classes-btn {
+    background-color: #6c757d; /* Grey for back button */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, box-shadow 0.2s ease;
+}
+
+.back-to-classes-btn:hover {
+    background-color: #5a6268;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Loading and Error States */
+.attendance-container.loading-container,
+.attendance-container.error-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    font-size: 1.2rem;
+    color: #374151;
+}
+
+.attendance-container .spinner {
+    animation: spin 1s linear infinite;
+    width: 40px;
+    height: 40px;
+    color: #4f46e5;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .attendance-page-wrapper {
+        padding: 15px;
+        margin: 10px;
+    }
+
+    .attendance-header h1 {
+        font-size: 1.8em;
+    }
+
+    .qr-scanner-section {
+        padding: 15px;
+    }
+
+    #qr-code-scanner {
+        width: 100%;
+        height: auto;
+    }
+
+    .scan-result-display {
+        font-size: 1em;
+        padding: 10px;
+    }
+
+    .back-to-classes-btn {
+        width: 100%;
+        margin-top: 10px;
+    }
+    .attendance-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
